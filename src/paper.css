@@ -1,0 +1,41 @@
+/* Ink and lines. Everything on the table is light; everything on light paper is dark. */
+:root { --ink: #f7f2ec; --soft: #bdb4bf; --rule: #403b46; --link: #f0bfcf; color-scheme: dark; }
+.on-paper { --ink: #1d1420; --soft: #51464f; --rule: #bfab86; --link: #5a209f; color: var(--ink); color-scheme: light; }
+.on-dark { --ink: #f7f2ec; --soft: #d6cbd8; --rule: #ffffff40; --link: #f7d4df; color: var(--ink); color-scheme: dark; }
+
+/* Paper: one crumpled texture blended into any colour. */
+.paper {
+  background-color: var(--b);
+  background-image: url("/paper/crumple.webp"), linear-gradient(155deg, var(--a), var(--b) 75%);
+  background-position: 30% 40%, 0 0;
+  background-size: max(100%, 60rem) auto, 100% 100%;
+  background-blend-mode: soft-light;
+}
+.p-table { --a: #302d35; --b: #1e1c22; }
+.p-black { --a: #4d4854; --b: #35313b; }
+.p-grey { --a: #6a6570; --b: #4b4751; }
+.p-beige { --a: #f1e7d6; --b: #dfd0b7; }
+.p-tan { --a: #d3bd99; --b: #b99f78; }
+.p-pink { --a: #f4cbd8; --b: #df9fb5; }
+.p-rose { --a: #c9517f; --b: #96305a; }
+.p-purple { --a: #8f45e2; --b: #5a209f; }
+.p-plum { --a: #5b2a86; --b: #34124f; }
+.lift { filter: drop-shadow(0 2px 2px rgb(8 5 14 / 0.4)) drop-shadow(0 12px 14px rgb(8 5 14 / 0.4)); }
+.tape {
+  position: absolute;
+  z-index: 3;
+  width: 7.5rem;
+  height: 2.1rem;
+  opacity: 0.94;
+  clip-path: polygon(0 0, 100% 0, 97.5% 20%, 100% 40%, 97.5% 60%, 100% 80%, 97.5% 100%, 0 100%, 2.5% 80%, 0 60%, 2.5% 40%, 0 20%);
+}
+
+.sheet { width: min(34rem, calc(100vw - 1.5rem)); max-height: calc(100dvh - 1.5rem); margin: auto; border: 0; padding: 0; border-radius: 4px; overflow-y: auto; box-shadow: 0 2px 2px rgb(8 5 14 / 0.5), 0 30px 60px -10px rgb(8 5 14 / 0.9); }
+.sheet[open] { animation: slip 0.45s cubic-bezier(0.2, 1.1, 0.4, 1); }
+.sheet::backdrop { background: rgb(8 5 14 / 0.72); }
+@keyframes slip { from { transform: translateY(3rem) rotate(-1.5deg); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
